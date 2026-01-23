@@ -1,62 +1,222 @@
 * {
   margin: 0;
   padding: 0;
-  font-family: poppins, sans-serif;
+  font-family: "Poppins", sans-serif;
   box-sizing: border-box;
 }
 
-.container {
-  width: 100%;
-  min-height: 100vh;
-  background: #000;
+body {
+  background: #0a0f2c;
   overflow: hidden;
-  position: relative;
-  /* background: linear-gradient(-45deg, #153677, #4e085f, #95f232, #7873f5);
-  background-size: 400% 400%;
-  animation: gradientFlow 15s infinite;
-  padding: 10px; */
 }
 
-.container::before,
-.container::after {
-  content: "";
+.container {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  min-height: 100vh;
+  background: #0a0f2c;
+}
+
+.aurora-layer {
   position: absolute;
   top: 0;
   left: 0;
-  width: 150%;
-  height: 150%;
+  width: 200%;
+  height: 200%;
+  z-index: 0;
+}
+
+.todo-app {
+  position: relative;
+  width: 100%;
+  max-width: 540px;
+  background: white;
+  margin: 100px auto 20px;
+  padding: 40px 30px 70px;
+  border-radius: 10px;
+  z-index: 10;
+}
+
+.todo-app h2 {
+  color: #002765;
+  display: flex;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.todo-app img {
+  width: 30px;
+  margin-left: 20px;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #edeef0;
+  border-radius: 30px;
+  padding-left: 20px;
+  margin-bottom: 25px;
+}
+
+input {
+  flex: 1;
+  border: none;
+  outline: none;
+  background: transparent;
+  padding: 10px;
+}
+
+button {
+  border: none;
+  outline: none;
+  padding: 16px 50px;
+  background: #ff5945;
+  color: white;
+  cursor: pointer;
+  border-radius: 40px;
+}
+
+ul li {
+  list-style: none;
+  font-size: 17px;
+  padding: 12px 8px 12px 50px;
+  user-select: none;
+  cursor: pointer;
+  position: relative;
+}
+
+ul li::before {
+  content: "";
+  position: absolute;
+  height: 28px;
+  width: 28px;
+  border-radius: 50%;
+  background-image: url(../images/unchecked.png);
+  background-size: cover;
+  background-position: center;
+  top: 12px;
+  left: 8px;
+}
+
+ul li.checked {
+  color: #555;
+  text-decoration: line-through;
+}
+
+ul li.checked::before {
+  background-image: url(../images/checked.png);
+}
+
+ul li span {
+  position: absolute;
+  right: 0;
+  top: 5px;
+  width: 40px;
+  height: 40px;
+  font-size: 22px;
+  color: #555;
+  line-height: 40px;
+  text-align: center;
+  border-radius: 50%;
+}
+
+ul li span:hover {
+  background: #edeef0;
+}
+
+.container::before {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
   background: radial-gradient(
     circle at center,
-    rgba(43, 108, 229, 0.5),
-    rgba(190, 54, 224, 0.3),
+    rgba(0, 255, 255, 0.5),
+    rgba(63, 0, 255, 0.3),
     transparent 70%
   );
-  background-size: 200% 200%;
+  background-size: 300% 300%;
+  animation: moveDiagonal 25s ease-in-out infinite;
   filter: blur(80px);
-  opacity: 0.7;
+  opacity: 0.6;
   z-index: 1;
 }
 
-@keyframes auroraMove1 {
+.container::after {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(
+    circle at center,
+    rgba(138, 43, 226, 0.4),
+    rgba(255, 0, 255, 0.3),
+    transparent 70%
+  );
+  background-size: 300% 300%;
+  animation: moveVertical 35s ease-in-out infinite;
+  filter: blur(100px);
+  opacity: 0.5;
+  z-index: 2;
+}
+
+.aurora-layer {
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(
+    circle at center,
+    rgba(0, 255, 153, 0.4),
+    rgba(0, 255, 255, 0.3),
+    transparent 70%
+  );
+  background-size: 300% 300%;
+  animation: moveHorizontal 40s ease-in-out infinite;
+  filter: blur(120px);
+  opacity: 0.4;
+  z-index: 3;
+}
+
+@keyframes moveDiagonal {
   0% {
-    transform: translate(0, 0) rotate(0deg) scale(1);
+    background-position: 0% 0%;
   }
   50% {
-    transform: translate(200px, -150px) rotate(30deg) scale(1.2);
+    background-position: 100% 100%;
   }
   100% {
-    transform: translate(0, 0) rotate(0deg) scale(1);
+    background-position: 0% 0%;
   }
 }
 
-@keyframes auroraMove2 {
+@keyframes moveVertical {
   0% {
-    transform: translate(-150px, 100px) rotate(-20deg) scale(1);
+    background-position: 50% 0%;
   }
   50% {
-    transform: translate(250px, -200px) rotate(25deg) scale(1.3);
+    background-position: 50% 100%;
   }
   100% {
-    transform: translate(-150px, 100px) rotate(-20deg) scale(1);
+    background-position: 50% 0%;
+  }
+}
+
+@keyframes moveHorizontal {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
   }
 }
